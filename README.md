@@ -300,3 +300,7 @@ Thư mục trên phải thực sự chứa `mssql-jdbc_auth-13.4.0.x64.dll`. N�
 ## 15. Kết luận
 
 Các luồng mã nguồn và 20 kiểm thử H2/MockMvc cho đăng ký, đăng nhập, phân quyền, giao diện Thymeleaf, BCrypt và MapStruct đã được triển khai. Đăng ký mới và đăng nhập username/email cũng được chạy trên SQL Server thật; tài khoản kiểm chứng đã được dọn sau test.
+
+## 16 Tài khoản test
+admin01 MK: 123456
+user01  MK: 123456
