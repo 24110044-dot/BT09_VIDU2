@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	  xmlns:sec="http://www.thymeleaf.org/extras/spring-security" layout:decorate="~{layouts/layout}">
+<head>
+	<title>Trang chủ</title>
+</head>
+<body>
+<section layout:fragment="content" class="dashboard-page">
+	<nav class="page-breadcrumb" aria-label="Breadcrumb">
+		<span>Workspace</span><span class="breadcrumb-divider">/</span><span aria-current="page">Tổng quan</span>
+	</nav>
+
+	<header class="page-heading">
+		<div>
+			<span class="page-eyebrow">YOUR CREATIVE SPACE</span>
+			<h1>Xin chào, <span th:text="${#strings.isEmpty(#authentication.principal.fullName) ? #authentication.principal.username : #authentication.principal.fullName}">bạn</span>!</h1>
+			<p>Thông tin tài khoản và quyền truy cập của bạn tại một nơi.</p>
+		</div>
+		<span class="page-heading-stamp" aria-hidden="true">MAKE<br>YOUR MARK</span>
+	</header>
+
+	<section class="welcome-card" aria-label="Tài khoản hiện tại">
+		<div class="welcome-card-copy">
+			<span class="welcome-card-kicker">ĐANG ĐĂNG NHẬP VỚI</span>
+			<h2 th:text="${#authentication.principal.username}">username</h2>
+			<p>Không gian làm việc của bạn đã sẵn sàng.</p>
+		</div>
+		<div class="welcome-card-user">
+			<img class="welcome-avatar"
+				 th:src="${#strings.isEmpty(#authentication.principal.images) ? '/images/avatar-default.png' : #authentication.principal.images}"
+				 th:alt="${'Ảnh đại diện của ' + (#strings.isEmpty(#authentication.principal.fullName) ? #authentication.principal.username : #authentication.principal.fullName)}">
+			<div>
+				<strong th:text="${#strings.isEmpty(#authentication.principal.fullName) ? #authentication.principal.username : #authentication.principal.fullName}">Tên người dùng</strong>
+				<span class="role-badge" th:text="${#authentication.principal.role}">ROLE_USER</span>
+			</div>
+			<span class="welcome-card-spark" aria-hidden="true"></span>
+		</div>
+	</section>
+
+	<div class="dashboard-grid">
+		<section class="dashboard-card account-card">
+			<div class="card-heading">
+				<div>
+					<span class="card-eyebrow">ACCOUNT DETAILS</span>
+					<h2>Thông tin tài khoản</h2>
+				</div>
+				<span class="card-icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M5 21v-2a7 7 0 0 1 14 0v2"></path></svg>
+				</span>
+			</div>
+			<dl class="profile-grid">
+				<div><dt>Họ và tên</dt><dd th:text="${#strings.isEmpty(#authentication.principal.fullName) ? 'Chưa cập nhật' : #authentication.principal.fullName}">Tên người dùng</dd></div>
+				<div><dt>Tên đăng nhập</dt><dd th:text="${#authentication.principal.username}">username</dd></div>
+				<div><dt>Email</dt><dd th:text="${#authentication.principal.email}">email</dd></div>
+				<div><dt>Vai trò</dt><dd><span class="role-badge" th:text="${#authentication.principal.role}">ROLE_USER</span></dd></div>
+			</dl>
+		</section>
+
+		<section class="dashboard-card access-card">
+			<div class="card-heading">
+				<div>
+					<span class="card-eyebrow">ACCESS</span>
+					<h2>Quyền truy cập</h2>
+				</div>
+				<span class="card-icon card-icon-accent" aria-hidden="true">
+					<svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"></path><path d="m9 12 2 2 4-4"></path></svg>
+				</span>
+			</div>
+			<p class="access-copy" sec:authorize="hasRole('USER')">Tài khoản của bạn có quyền truy cập khu vực người dùng.</p>
+			<p class="access-copy" sec:authorize="hasRole('ADMIN')">Tài khoản của bạn có quyền truy cập khu vực người dùng và quản trị.</p>
+			<a class="btn btn-primary access-link" th:href="@{/admin}" sec:authorize="hasRole('ADMIN')">
+				Mở khu vực quản trị
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+			</a>
+			<div class="access-note">
+				<span class="access-note-dot" aria-hidden="true"></span>
+				<span>Phiên đăng nhập của bạn đang hoạt động.</span>
+			</div>
+		</section>
+	</div>
+</section>
+</body>
+</html>

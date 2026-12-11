@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	  layout:decorate="~{layouts/layout}">
+<head>
+	<title>Quản lý người dùng</title>
+</head>
+<body>
+<section layout:fragment="content" class="dashboard-page admin-users-page">
+	<nav class="page-breadcrumb" aria-label="Breadcrumb">
+		<a th:href="@{/}">Workspace</a><span class="breadcrumb-divider">/</span>
+		<a th:href="@{/admin}">Quản trị</a><span class="breadcrumb-divider">/</span>
+		<span aria-current="page">Người dùng</span>
+	</nav>
+
+	<header class="page-heading admin-page-heading">
+		<div>
+			<span class="page-eyebrow">ACCOUNT MANAGEMENT</span>
+			<h1>Người dùng</h1>
+			<p>Danh sách tài khoản trong hệ thống; thông tin được đọc trực tiếp từ cơ sở dữ liệu.</p>
+		</div>
+		<a class="btn btn-primary" th:href="@{/admin/users/new}">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+			Tạo tài khoản
+		</a>
+	</header>
+
+	<div class="alert alert-success" role="status" th:if="${param.created}">Đã tạo tài khoản người dùng.</div>
+	<div class="alert alert-success" role="status" th:if="${param.updated}">Đã cập nhật thông tin người dùng.</div>
+	<div class="alert alert-success" role="status" th:if="${param.passwordUpdated}">Đã cập nhật mật khẩu người dùng.</div>
+
+	<section class="admin-users-card">
+		<div class="admin-users-toolbar">
+			<div>
+				<span class="card-eyebrow">USER DIRECTORY</span>
+				<h2>Danh sách tài khoản</h2>
+				<p th:text="|${usersPage.totalElements} tài khoản|">0 tài khoản</p>
+			</div>
+			<form class="admin-user-search" method="get" th:action="@{/admin/users}" role="search">
+				<label class="visually-hidden" for="userSearch">Tìm username, email hoặc họ tên</label>
+				<input class="form-control" id="userSearch" type="search" name="q"
+					   placeholder="Tìm username, email, họ tên..." th:value="${searchQuery}">
+				<button class="btn btn-outline-primary" type="submit">Tìm kiếm</button>
+				<a class="btn btn-secondary" th:if="${!#strings.isEmpty(searchQuery)}" th:href="@{/admin/users}">Xóa lọc</a>
+			</form>
+		</div>
+
+		<div class="table-responsive admin-users-table-wrap" th:if="${!usersPage.empty}">
+			<table class="table table-hover admin-users-table">
+				<thead>
+				<tr>
+					<th scope="col">Tài khoản</th>
+					<th scope="col">Email</th>
+					<th scope="col">Vai trò</th>
+					<th scope="col">Trạng thái</th>
+					<th scope="col">Thao tác</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr th:each="user : ${usersPage.content}">
+					<td>
+						<div class="admin-user-identity">
+							<img th:src="${#strings.isEmpty(user.images) ? '/images/avatar-default.png' : user.images}"
+								 th:alt="${'Ảnh đại diện của ' + (#strings.isEmpty(user.fullName) ? user.username : user.fullName)}">
+							<div>
+								<strong th:text="${#strings.isEmpty(user.fullName) ? 'Chưa cập nhật họ tên' : user.fullName}">Tên người dùng</strong>
+								<span th:text="${user.username}">username</span>
+							</div>
+						</div>
+					</td>
+					<td class="admin-user-email" th:text="${user.email}">email@example.com</td>
+					<td><span class="role-badge" th:text="${user.roleName}">ROLE_USER</span></td>
+					<td>
+						<span class="status-enabled" th:if="${user.enabled}">Hoạt động</span>
+						<span class="status-disabled" th:unless="${user.enabled}">Đã khóa</span>
+					</td>
+					<td>
+						<div class="admin-user-actions">
+							<a class="btn btn-sm btn-secondary"
+							   th:href="@{/admin/users/{id}/password(id=${user.id})}">Đặt mật khẩu</a>
+						</div>
+					</td>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="empty-state admin-users-empty" th:if="${usersPage.empty}">
+			<span class="admin-empty-mark" aria-hidden="true"></span>
+			<strong th:if="${#strings.isEmpty(searchQuery)}">Chưa có tài khoản</strong>
+			<strong th:unless="${#strings.isEmpty(searchQuery)}">Không tìm thấy tài khoản phù hợp</strong>
+			<p th:if="${#strings.isEmpty(searchQuery)}">Tài khoản mới sẽ xuất hiện tại đây sau khi được tạo.</p>
+			<p th:unless="${#strings.isEmpty(searchQuery)}">Thử một username, email hoặc họ tên khác.</p>
+		</div>
+
+		<nav class="admin-users-pagination" aria-label="Phân trang"
+			 th:if="${usersPage.totalPages > 1}">
+			<span th:text="|Trang ${usersPage.number + 1} / ${usersPage.totalPages}|">Trang 1 / 1</span>
+			<ul class="pagination">
+				<li class="page-item" th:classappend="${usersPage.hasPrevious()} ? '' : 'disabled'">
+					<a class="page-link" th:if="${usersPage.hasPrevious()}"
+					   th:href="@{/admin/users(page=${usersPage.number - 1},q=${searchQuery})}" aria-label="Trang trước">‹</a>
+					<span class="page-link" th:unless="${usersPage.hasPrevious()}" aria-hidden="true">‹</span>
+				</li>
+				<li class="page-item" th:classappend="${usersPage.hasNext()} ? '' : 'disabled'">
+					<a class="page-link" th:if="${usersPage.hasNext()}"
+					   th:href="@{/admin/users(page=${usersPage.number + 1},q=${searchQuery})}" aria-label="Trang sau">›</a>
+					<span class="page-link" th:unless="${usersPage.hasNext()}" aria-hidden="true">›</span>
+				</li>
+			</ul>
+		</nav>
+	</section>
+</section>
+</body>
+</html>

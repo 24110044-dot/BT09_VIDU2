@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	  layout:decorate="~{layouts/layout}">
+<head>
+	<title>Tạo tài khoản người dùng</title>
+</head>
+<body>
+<section layout:fragment="content" class="dashboard-page admin-users-page">
+	<nav class="page-breadcrumb" aria-label="Breadcrumb">
+		<a th:href="@{/}">Workspace</a><span class="breadcrumb-divider">/</span>
+		<a th:href="@{/admin/users}">Người dùng</a><span class="breadcrumb-divider">/</span>
+		<span aria-current="page">Tạo tài khoản</span>
+	</nav>
+
+	<header class="page-heading admin-page-heading">
+		<div>
+			<span class="page-eyebrow">NEW USER</span>
+			<h1>Tạo tài khoản</h1>
+			<p>Tài khoản được tạo ở vai trò người dùng và có thể đăng nhập ngay.</p>
+		</div>
+	</header>
+
+	<section class="admin-form-card">
+		<div class="admin-form-heading">
+			<span class="admin-form-heading-icon" aria-hidden="true">
+				<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20zM19 8v6m-3-3h6"></path></svg>
+			</span>
+			<div><h2>Thông tin tài khoản</h2><p>Các trường có dấu * là bắt buộc.</p></div>
+		</div>
+
+		<div class="alert alert-warning" role="note">ADMIN chỉ có thể tạo tài khoản với quyền <strong>ROLE_USER</strong>.</div>
+		<form th:action="@{/admin/users}" th:object="${userForm}" method="post" class="admin-user-form">
+			<div class="admin-form-grid">
+				<div class="admin-form-field">
+					<label class="form-label" for="username">Tên đăng nhập *</label>
+					<input class="form-control" th:classappend="${#fields.hasErrors('username')} ? ' is-invalid'"
+						   th:field="*{username}" id="username" autocomplete="username" required>
+					<div class="invalid-feedback" th:errors="*{username}"></div>
+				</div>
+				<div class="admin-form-field">
+					<label class="form-label" for="email">Email *</label>
+					<input class="form-control" th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'"
+						   th:field="*{email}" id="email" type="email" autocomplete="email" required>
+					<div class="invalid-feedback" th:errors="*{email}"></div>
+				</div>
+				<div class="admin-form-field admin-form-field-wide">
+					<label class="form-label" for="fullName">Họ và tên</label>
+					<input class="form-control" th:classappend="${#fields.hasErrors('fullName')} ? ' is-invalid'"
+						   th:field="*{fullName}" id="fullName" autocomplete="name">
+					<div class="invalid-feedback" th:errors="*{fullName}"></div>
+				</div>
+				<div class="admin-form-field">
+					<label class="form-label" for="password">Mật khẩu ban đầu *</label>
+					<div class="input-group">
+						<input class="form-control" th:classappend="${#fields.hasErrors('password')} ? ' is-invalid'"
+							   th:field="*{password}" id="password" type="password" autocomplete="new-password" required>
+						<button class="btn btn-outline-primary" type="button" data-password-toggle="password">Hiện</button>
+					</div>
+					<div class="invalid-feedback" th:classappend="${#fields.hasErrors('password')} ? ' d-block'"
+						 th:errors="*{password}"></div>
+				</div>
+				<div class="admin-form-field">
+					<label class="form-label" for="confirmPassword">Xác nhận mật khẩu *</label>
+					<div class="input-group">
+						<input class="form-control" th:classappend="${#fields.hasErrors('confirmPassword')} ? ' is-invalid'"
+							   th:field="*{confirmPassword}" id="confirmPassword" type="password" autocomplete="new-password" required>
+						<button class="btn btn-outline-primary" type="button" data-password-toggle="confirmPassword">Hiện</button>
+					</div>
+					<div class="invalid-feedback" th:classappend="${#fields.hasErrors('confirmPassword')} ? ' d-block'"
+						 th:errors="*{confirmPassword}"></div>
+				</div>
+			</div>
+			<div class="admin-form-actions">
+				<a class="btn btn-secondary" th:href="@{/admin/users}">Hủy</a>
+				<button class="btn btn-primary" type="submit">Tạo tài khoản</button>
+			</div>
+		</form>
+	</section>
+</section>
+</body>
+</html>
